@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="googlebot" content="noindex,nofollow">
+  <meta name="theme-color" content="#070607">
+  <title>Una nota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #070607;
+      --tinta: #f4ece8;
+      --tinta-suave: #d4c4be;
+      --rojo: #b41c28;
+      --rojo-bajo: #6b1018;
+      --oro: #c4a574;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--fondo);
+      color: var(--tinta);
+    }
+
+    body {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .escena {
+      min-height: 100dvh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(2rem, env(safe-area-inset-top))
+        1.4rem
+        max(2.2rem, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(90, 12, 20, 0.38), transparent 58%),
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(40, 8, 12, 0.4), transparent 60%),
+        radial-gradient(circle at 50% 42%, #12090b 0%, #070607 72%);
+    }
+
+    .escena::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .marco {
+      position: relative;
+      width: min(26.5rem, 100%);
+      padding: 1.6rem 1.15rem 1.8rem;
+      border: 1px solid rgba(196, 165, 116, 0.22);
+      box-shadow:
+        inset 0 0 0 1px rgba(180, 28, 40, 0.18),
+        0 0 80px rgba(90, 12, 20, 0.25);
+    }
+
+    .marco::before,
+    .marco::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1px solid rgba(196, 165, 116, 0.45);
+      pointer-events: none;
+    }
+    .marco::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+    .marco::after { bottom: 6px; right: 6px; border-left: 0; border-top: 0; }
+
+    .esquina-tr,
+    .esquina-bl {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1px solid rgba(196, 165, 116, 0.45);
+      pointer-events: none;
+    }
+    .esquina-tr { top: 6px; right: 6px; border-left: 0; border-bottom: 0; }
+    .esquina-bl { bottom: 6px; left: 6px; border-right: 0; border-top: 0; }
+
+    .rayos {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.16;
+    }
+    .rayos svg {
+      position: absolute;
+    }
+    .rayo-a { top: -8px; left: 10px; width: 42px; transform: rotate(-18deg); }
+    .rayo-b { bottom: 8px; right: 8px; width: 38px; transform: rotate(162deg); }
+
+    .rosas {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.15rem;
+      margin: 0.15rem 0 0.35rem;
+    }
+    .rosas svg {
+      width: 108px;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45));
+    }
+    .rosa-roja { margin-right: -22px; z-index: 2; transform: rotate(-8deg); transform-origin: 50% 90%; }
+    .rosa-negra { margin-left: -22px; z-index: 1; transform: scaleX(-1) rotate(-8deg); transform-origin: 50% 90%; }
+
+    .adorno {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      margin: 0.15rem 0 1.15rem;
+      color: var(--oro);
+      opacity: 0.8;
+    }
+    .adorno .linea {
+      width: 52px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--oro), transparent);
+      opacity: 0.7;
+    }
+    .adorno .pua {
+      width: 16px;
+      height: 20px;
+    }
+
+    /* ============================================================
+       MENSAJE — edita solo el bloque HTML marcado más abajo,
+       no hace falta tocar este estilo.
+       ============================================================ */
+    .carta {
+      text-align: center;
+    }
+    .carta .nombre {
+      font-family: "Cinzel", "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1.55rem;
+      letter-spacing: 0.14em;
+      text-transform: none;
+      color: #f3d6d4;
+      margin-bottom: 1.15rem;
+    }
+    .carta p {
+      font-size: 1.18rem;
+      line-height: 1.55;
+      font-weight: 500;
+      color: var(--tinta);
+      margin: 0 auto 0.95rem;
+      max-width: 28ch;
+    }
+    .carta p.cierre {
+      font-size: 1.25rem;
+      letter-spacing: 0.18em;
+      margin: 1.15rem 0 0.85rem;
+    }
+    .carta p.firma {
+      font-family: "Cinzel", "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.2rem;
+      letter-spacing: 0.22em;
+      color: var(--oro);
+      margin: 0.2rem 0 0;
+    }
+
+    .carta .nombre,
+    .carta p {
+      opacity: 0;
+      animation: aparecer 1.25s ease forwards;
+    }
+    .carta p:nth-of-type(1) { animation-delay: 0.35s; }
+    .carta p:nth-of-type(2) { animation-delay: 0.85s; }
+    .carta p:nth-of-type(3) { animation-delay: 1.35s; }
+    .carta p:nth-of-type(4) { animation-delay: 1.85s; }
+    .carta p:nth-of-type(5) { animation-delay: 2.35s; }
+    .carta p.cierre { animation-delay: 2.85s; }
+    .carta p.firma { animation-delay: 3.3s; }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mano {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      opacity: 0.28;
+      letter-spacing: 0.2em;
+      pointer-events: none;
+    }
+
+    @media (max-height: 740px) {
+      .rosas svg { width: 86px; }
+      .carta p { font-size: 1.08rem; margin-bottom: 0.75rem; }
+      .carta .nombre { font-size: 1.35rem; margin-bottom: 0.85rem; }
+      .marco { padding: 1.15rem 1rem 1.35rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carta .nombre,
+      .carta p {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="escena">
+    <div class="marco">
+      <span class="esquina-tr" aria-hidden="true"></span>
+      <span class="esquina-bl" aria-hidden="true"></span>
+
+      <div class="rayos" aria-hidden="true">
+        <svg class="rayo-a" viewBox="0 0 32 48" fill="none">
+          <path d="M18 1 L7 22 H16 L10 47 L26 18 H16 L18 1Z" fill="#c4a574"/>
+        </svg>
+        <svg class="rayo-b" viewBox="0 0 32 48" fill="none">
+          <path d="M18 1 L7 22 H16 L10 47 L26 18 H16 L18 1Z" fill="#b41c28"/>
+        </svg>
+      </div>
+
+      <div class="rosas" aria-hidden="true">
+        <!-- Rosa roja, vista de tres cuartos -->
+        <svg class="rosa-roja" viewBox="0 0 90 120" fill="none">
+          <path d="M46 70 C42 88 50 102 44 116" stroke="#1a331c" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M44 88 C28 78 22 92 40 96 C42 92 44 90 44 88Z" fill="#1c3a20"/>
+          <path d="M47 98 C64 88 68 104 52 106 C49 102 47 100 47 98Z" fill="#152e18"/>
+          <path d="M46 68 L32 78 L38 66 Z" fill="#1a3a1c"/>
+          <path d="M46 68 L60 78 L54 66 Z" fill="#152e18"/>
+          <path d="M46 68 L40 80 L46 74 L52 80 Z" fill="#0f2814"/>
+          <!-- pétalos traseros -->
+          <path d="M46 66 C28 62 22 38 36 24 C38 36 42 46 46 52 Z" fill="#3b070c"/>
+          <path d="M46 66 C64 62 70 38 56 24 C54 36 50 46 46 52 Z" fill="#4a0a10"/>
+          <!-- pétalos medios -->
+          <path d="M46 68 C24 58 22 32 40 20 C36 34 40 50 46 60 Z" fill="#6b1018"/>
+          <path d="M46 68 C68 58 70 32 52 20 C56 34 52 50 46 60 Z" fill="#8a141e"/>
+          <!-- copa superior -->
+          <path d="M36 26 C40 12 54 12 56 26 C52 18 40 18 36 26Z" fill="#7a121c"/>
+          <!-- rollos interiores -->
+          <path d="M42 24 C32 28 34 48 45 54 C40 42 38 30 42 24Z" fill="#a31620"/>
+          <path d="M50 24 C60 28 58 48 47 54 C52 42 54 30 50 24Z" fill="#c41f2c"/>
+          <!-- labio delantero -->
+          <path d="M28 50 C32 66 60 66 64 50 C58 60 34 60 28 50Z" fill="#b41c28"/>
+          <path d="M30 46 C24 54 30 64 44 66 C36 56 32 50 30 46Z" fill="#9b1822"/>
+          <path d="M62 46 C68 54 62 64 48 66 C56 56 60 50 62 46Z" fill="#dc2f3a"/>
+          <!-- remolino central -->
+          <path d="M46 30 C50 28 52 36 47 42 C44 44 42 36 46 32" fill="#5a0c12"/>
+          <path d="M46 34 C48 33 49 38 46 40 C44 38 45 35 46 34Z" fill="#3a080c"/>
+          <path d="M38 32 C36 40 38 50 42 56" stroke="#e8a8ae" stroke-width="1.1" opacity="0.28" stroke-linecap="round"/>
+        </svg>
+        <!-- Rosa negra, con un borde rojo muy sutil -->
+        <svg class="rosa-negra" viewBox="0 0 90 120" fill="none">
+          <path d="M46 70 C42 88 50 102 44 116" stroke="#121c14" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M44 88 C28 78 22 92 40 96 C42 92 44 90 44 88Z" fill="#152016"/>
+          <path d="M47 98 C64 88 68 104 52 106 C49 102 47 100 47 98Z" fill="#101810"/>
+          <path d="M46 68 L32 78 L38 66 Z" fill="#152016"/>
+          <path d="M46 68 L60 78 L54 66 Z" fill="#101810"/>
+          <path d="M46 68 L40 80 L46 74 L52 80 Z" fill="#0c140e"/>
+          <path d="M46 66 C28 62 22 38 36 24 C38 36 42 46 46 52 Z" fill="#0c0808"/>
+          <path d="M46 66 C64 62 70 38 56 24 C54 36 50 46 46 52 Z" fill="#141010"/>
+          <path d="M46 68 C24 58 22 32 40 20 C36 34 40 50 46 60 Z" fill="#1a1012"/>
+          <path d="M46 68 C68 58 70 32 52 20 C56 34 52 50 46 60 Z" fill="#2a1418"/>
+          <path d="M36 26 C40 12 54 12 56 26 C52 18 40 18 36 26Z" fill="#221216"/>
+          <path d="M42 24 C32 28 34 48 45 54 C40 42 38 30 42 24Z" fill="#1a0c0e"/>
+          <path d="M50 24 C60 28 58 48 47 54 C52 42 54 30 50 24Z" fill="#4a1c24"/>
+          <path d="M28 50 C32 66 60 66 64 50 C58 60 34 60 28 50Z" fill="#2c1014"/>
+          <path d="M30 46 C24 54 30 64 44 66 C36 56 32 50 30 46Z" fill="#221014"/>
+          <path d="M62 46 C68 54 62 64 48 66 C56 56 60 50 62 46Z" fill="#5c2028"/>
+          <path d="M46 30 C50 28 52 36 47 42 C44 44 42 36 46 32" fill="#12080a"/>
+          <path d="M46 34 C48 33 49 38 46 40 C44 38 45 35 46 34Z" fill="#070405"/>
+          <path d="M38 32 C36 40 38 50 42 56" stroke="#8a4a52" stroke-width="1.1" opacity="0.35" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="adorno" aria-hidden="true">
+        <span class="linea"></span>
+        <svg class="pua" viewBox="0 0 24 30" fill="none">
+          <path d="M12 1.5 C6.5 1.5 3 8 3 14.5 C3 21.5 12 28.5 12 28.5 C12 28.5 21 21.5 21 14.5 C21 8 17.5 1.5 12 1.5Z" fill="#c4a574" fill-opacity="0.85"/>
+        </svg>
+        <span class="linea"></span>
+      </div>
+
+      <!-- ============================================================
+           MENSAJE (editar solo este bloque)
+           ============================================================ -->
+      <article class="carta" id="mensaje">
+        <p class="nombre">Zaira:</p>
+        <p>Hay personas que se notan distinto, como una buena canción que uno no se cansa de escuchar.</p>
+        <p>Esto es solo un detalle para alguien con buen gusto en flores y en música.</p>
+        <p>Sin presión, sin preguntas. Solo quería que supieras que conocerte ha valido la pena.</p>
+        <p>Que nunca te falte el rock ni las cosas bonitas.</p>
+        <p class="cierre">🤘🖤🌹</p>
+        <p class="firma">G.</p>
+      </article>
+      <!-- ======================== FIN DEL MENSAJE ======================== -->
+    </div>
+    <span class="mano" aria-hidden="true">🤘</span>
+  </main>
+</body>
+</html>
