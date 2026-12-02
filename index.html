@@ -15,6 +15,7 @@
       --bg: #050203;
       --rojo: #c10a14;
       --tinta: #f3ece8;
+      --oro: #c4a574;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -132,15 +133,17 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      height: 0;
+      overflow: hidden;
     }
     .rosas-mini {
       position: relative;
-      height: 7.2rem;
-      margin: 0 auto 0.2rem;
+      height: 6.4rem;
+      margin: 0 auto 0.15rem;
     }
     .rosas-mini img {
       position: absolute;
-      width: 9rem;
+      width: 8.2rem;
       mix-blend-mode: screen;
       pointer-events: none;
       -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 52%, transparent 74%);
@@ -152,7 +155,7 @@
     /* ============================================================
        MENSAJE — edita solo el bloque HTML marcado más abajo.
        ============================================================ */
-    .carta { text-align: center; padding: 0.2rem 0.85rem 1rem; }
+    .carta { text-align: center; padding: 0.2rem 0.85rem 0.4rem; }
     .carta .nombre {
       font-family: "Bebas Neue", "Oswald", sans-serif;
       font-size: 2rem;
@@ -170,6 +173,24 @@
       max-width: 22em;
       opacity: 0;
     }
+    .carta p.cita-cancion {
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.4;
+      color: #f6eee8;
+      margin-top: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+    .carta p.cita-credito {
+      font-family: "Oswald", sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4b8b8;
+      margin-bottom: 1rem;
+    }
     .carta p.cierre {
       font-size: 1.3rem;
       letter-spacing: 0.16em;
@@ -179,31 +200,151 @@
       font-family: "Oswald", sans-serif;
       font-weight: 400;
       font-size: 1.15rem;
-      letter-spacing: 0.28em;
+      letter-spacing: 0;
       color: #d4a0a0;
       margin: 0;
     }
 
+    .cancion {
+      text-align: center;
+      margin: 1.15rem auto 0.4rem;
+      padding: 1.15rem 0.5rem 0.2rem;
+      border-top: 1px solid rgba(196, 165, 116, 0.28);
+      width: 100%;
+      opacity: 0;
+    }
+    .cancion-kicker {
+      font-family: "Bebas Neue", "Oswald", sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.22em;
+      color: #e8d8d4;
+      text-shadow: 0 0 14px rgba(193, 10, 20, 0.4);
+      margin-bottom: 0.2rem;
+    }
+    .cancion-meta {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4b8b8;
+      margin-bottom: 0.85rem;
+    }
+    .reproductor {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1.5px solid rgba(196, 165, 116, 0.7);
+      box-shadow: 0 0 0 3px #070204, 0 0 0 4px rgba(196,165,116,0.28);
+      overflow: hidden;
+    }
+    .reproductor iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .play-btn {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #000;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .play-btn:focus-visible {
+      outline: 2px solid rgba(196, 165, 116, 0.85);
+      outline-offset: -3px;
+    }
+    .play-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.72);
+      transition: filter 0.3s ease;
+    }
+    .play-btn:hover img,
+    .play-btn:focus-visible img { filter: brightness(0.85); }
+    .play-icon {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 4.1rem;
+      height: 4.1rem;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(10, 2, 3, 0.62);
+      border: 1.5px solid rgba(243, 236, 232, 0.88);
+      box-shadow: 0 0 22px rgba(193, 10, 20, 0.45);
+      pointer-events: none;
+    }
+    .play-icon::after {
+      content: "";
+      position: absolute;
+      left: 53%;
+      top: 50%;
+      transform: translate(-40%, -50%);
+      border-style: solid;
+      border-width: 0.7rem 0 0.7rem 1.15rem;
+      border-color: transparent transparent transparent #f3ece8;
+    }
+    .cancion-enlace {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e0c4c4;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196, 165, 116, 0.55);
+      padding-bottom: 0.12rem;
+    }
+    .cancion-enlace:hover,
+    .cancion-enlace:focus-visible {
+      color: #f3ece8;
+      border-bottom-color: var(--oro);
+    }
+
+    body.abierto .escena {
+      justify-content: flex-start;
+      padding-top: max(0.9rem, env(safe-area-inset-top));
+      padding-bottom: max(1.4rem, env(safe-area-inset-bottom));
+    }
     body.abierto .apertura {
+      position: absolute;
       opacity: 0;
       transform: translateY(-24px) scale(0.92);
       filter: blur(6px);
       pointer-events: none;
     }
     body.abierto .carta-wrap {
+      position: relative;
+      left: auto;
+      top: auto;
       visibility: visible;
       opacity: 1;
       pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
+      transform: none;
+      margin: 0 auto;
+      height: auto;
+      overflow: visible;
       transition: opacity 0.7s ease 0.35s, transform 0.7s cubic-bezier(.2,.8,.2,1) 0.35s;
     }
     body.abierto .carta p:nth-child(1) { animation: aparecer 0.9s ease forwards 0.7s; }
-    body.abierto .carta p:nth-child(2) { animation: aparecer 0.9s ease forwards 1.25s; }
-    body.abierto .carta p:nth-child(3) { animation: aparecer 0.9s ease forwards 1.85s; }
-    body.abierto .carta p:nth-child(4) { animation: aparecer 0.9s ease forwards 2.4s; }
-    body.abierto .carta p:nth-child(5) { animation: aparecer 0.9s ease forwards 2.9s; }
-    body.abierto .carta p:nth-child(6) { animation: aparecer 0.9s ease forwards 3.3s; }
-    body.abierto .carta p:nth-child(7) { animation: aparecer 0.9s ease forwards 3.65s; }
+    body.abierto .carta p:nth-child(2) { animation: aparecer 0.9s ease forwards 1.2s; }
+    body.abierto .carta p:nth-child(3) { animation: aparecer 0.9s ease forwards 1.7s; }
+    body.abierto .carta p:nth-child(4) { animation: aparecer 0.9s ease forwards 2.2s; }
+    body.abierto .carta p:nth-child(5) { animation: aparecer 0.9s ease forwards 2.55s; }
+    body.abierto .carta p:nth-child(6) { animation: aparecer 0.9s ease forwards 3.05s; }
+    body.abierto .carta p:nth-child(7) { animation: aparecer 0.9s ease forwards 3.45s; }
+    body.abierto .carta p:nth-child(8) { animation: aparecer 0.9s ease forwards 3.8s; }
+    body.abierto .cancion { animation: aparecer 0.9s ease forwards 4.25s; }
 
     @keyframes aparecer {
       from { opacity: 0; transform: translateY(14px); }
@@ -213,16 +354,18 @@
     @media (max-height: 740px) {
       .ramo { height: 17.5rem; }
       .invitar { font-size: 1.3rem; }
-      .rosas-mini { height: 5.8rem; }
-      .rosas-mini img { width: 7.4rem; }
+      .rosas-mini { height: 5.4rem; }
+      .rosas-mini img { width: 6.8rem; }
       .carta p { font-size: 1.1rem; margin-bottom: 0.65rem; }
       .carta .nombre { font-size: 1.7rem; margin-bottom: 0.55rem; }
+      .carta p.cita-cancion { font-size: 1.08rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       body.abierto .apertura,
       body.abierto .carta-wrap { transition: none; }
-      body.abierto .carta p {
+      body.abierto .carta p,
+      body.abierto .cancion {
         animation: none;
         opacity: 1;
         transform: none;
@@ -254,14 +397,27 @@
            ============================================================ -->
       <article class="carta" id="mensaje">
         <p class="nombre">Zaira:</p>
-        <p>Hay personas que se notan distinto, como una buena canción que uno no se cansa de escuchar.</p>
-        <p>Estas rosas negras y rojas van con el rock que nos gusta.</p>
+        <p>Hay personas que se notan distinto, como un diamante negro que brilla en lo oscuro.</p>
+        <p>Estas rosas van con esa idea, y con el metal que nos gusta.</p>
+        <p class="cita-cancion">I know I won't forget your beauty,<br>my Black Diamond.</p>
+        <p class="cita-credito">Stratovarius · Black Diamond</p>
         <p>Me gusta coincidir contigo.</p>
-        <p>Que hoy suene fuerte.</p>
         <p class="cierre">🤘🖤🌹</p>
         <p class="firma">G.</p>
       </article>
       <!-- ======================== FIN DEL MENSAJE ======================== -->
+
+      <section class="cancion" aria-label="Esta canción es para ti">
+        <p class="cancion-kicker">Esta canción es para ti</p>
+        <p class="cancion-meta">Stratovarius · Black Diamond</p>
+        <div class="reproductor" id="reproductor">
+          <button type="button" class="play-btn" id="play-cancion" aria-label="Reproducir Black Diamond, de Stratovarius">
+            <img src="img/black-diamond.jpg" alt="">
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <a class="cancion-enlace" href="https://www.youtube.com/watch?v=yTub2ZX_qQA" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+      </section>
     </div>
   </main>
   <script>
@@ -276,6 +432,19 @@
         if (typeof soltarPetalos === "function") soltarPetalos();
       }
       btn.addEventListener("click", abrir);
+
+      const playBtn = document.getElementById("play-cancion");
+      const player = document.getElementById("reproductor");
+      playBtn.addEventListener("click", function () {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/yTub2ZX_qQA?autoplay=1&rel=0";
+        iframe.title = "Stratovarius — Black Diamond";
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        player.innerHTML = "";
+        player.appendChild(iframe);
+      });
 
       const sparks = document.getElementById("particulas");
       const petals = document.getElementById("petalos");
@@ -352,7 +521,9 @@
         pctx.clearRect(0, 0, w, h);
         for (let i = embers.length - 1; i >= 0; i--) {
           const p = embers[i];
-          p.x += p.vx; p.y += p.vy; p.life -= 1;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 1;
           if (p.smoke) p.r *= 1.006;
           const fade = Math.max(0, p.life / 180);
           sctx.beginPath();
