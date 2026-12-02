@@ -5,223 +5,308 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="googlebot" content="noindex,nofollow">
-  <meta name="theme-color" content="#070607">
-  <title>Una nota</title>
+  <meta name="theme-color" content="#050203">
+  <title>PASE VIP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --fondo: #070607;
-      --tinta: #f4ece8;
-      --tinta-suave: #d4c4be;
-      --rojo: #b41c28;
-      --rojo-bajo: #6b1018;
-      --oro: #c4a574;
+      --bg: #050203;
+      --rojo: #e10600;
+      --rojo-bajo: #8a0d12;
+      --plata: #d8d4d0;
+      --tinta: #f3ece8;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       min-height: 100%;
-      background: var(--fondo);
+      background: var(--bg);
       color: var(--tinta);
     }
-
     body {
-      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-family: "Oswald", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
+    #particulas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .escena {
-      min-height: 100dvh;
       position: relative;
+      z-index: 2;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding:
-        max(2rem, env(safe-area-inset-top))
-        1.4rem
-        max(2.2rem, env(safe-area-inset-bottom));
+      padding: max(0.45rem, env(safe-area-inset-top)) 0.55rem max(0.6rem, env(safe-area-inset-bottom));
       background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(90, 12, 20, 0.38), transparent 58%),
-        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(40, 8, 12, 0.4), transparent 60%),
-        radial-gradient(circle at 50% 42%, #12090b 0%, #070607 72%);
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(180, 0, 10, 0.38), transparent 58%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(80, 0, 8, 0.45), transparent 60%),
+        #050203;
     }
-
     .escena::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.07;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+      opacity: 0.11;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
       mix-blend-mode: overlay;
     }
 
-    .marco {
-      position: relative;
+    .pase {
       width: min(26.5rem, 100%);
-      padding: 1.6rem 1.15rem 1.8rem;
-      border: 1px solid rgba(196, 165, 116, 0.22);
-      box-shadow:
-        inset 0 0 0 1px rgba(180, 28, 40, 0.18),
-        0 0 80px rgba(90, 12, 20, 0.25);
+      position: relative;
+      transition: opacity 0.7s ease, transform 0.8s cubic-bezier(.2,.8,.2,1), filter 0.6s ease;
     }
-
-    .marco::before,
-    .marco::after {
+    .ticket {
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, rgba(80, 8, 10, 0.45), transparent 70%),
+        #0a0406;
+      border: 1.5px solid #6a1218;
+      box-shadow:
+        0 0 0 1px rgba(180, 20, 20, 0.25),
+        0 18px 50px rgba(0,0,0,0.65),
+        inset 0 0 80px rgba(80, 0, 8, 0.35);
+      overflow: hidden;
+      padding: 0.55rem 0.7rem 0.85rem;
+    }
+    .ticket::before,
+    .ticket::after {
       content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
-      border: 1px solid rgba(196, 165, 116, 0.45);
+      top: 58%;
+      width: 26px;
+      height: 26px;
+      background: var(--bg);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1.5px #6a1218;
+      z-index: 4;
+    }
+    .ticket::before { left: -14px; }
+    .ticket::after { right: -14px; }
+
+    .rayo {
+      position: absolute;
+      width: 34px;
+      opacity: 0.55;
+      z-index: 3;
+      filter: drop-shadow(0 0 8px #e10600);
       pointer-events: none;
     }
-    .marco::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
-    .marco::after { bottom: 6px; right: 6px; border-left: 0; border-top: 0; }
+    .rayo.a { top: 10px; left: 10px; transform: rotate(-16deg); }
+    .rayo.b { top: 14px; right: 10px; transform: rotate(18deg) scaleX(-1); }
 
-    .esquina-tr,
-    .esquina-bl {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border: 1px solid rgba(196, 165, 116, 0.45);
+    .ornamento {
+      display: block;
+      width: 86%;
+      margin: 0.15rem auto 0;
+      mix-blend-mode: screen;
+      opacity: 0.95;
       pointer-events: none;
     }
-    .esquina-tr { top: 6px; right: 6px; border-left: 0; border-bottom: 0; }
-    .esquina-bl { bottom: 6px; left: 6px; border-right: 0; border-top: 0; }
+    .ornamento.flip { transform: scaleY(-1); margin: 0.2rem auto 0.1rem; }
 
-    .rayos {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: 0.16;
-    }
-    .rayos svg {
-      position: absolute;
-    }
-    .rayo-a { top: -8px; left: 10px; width: 42px; transform: rotate(-18deg); }
-    .rayo-b { bottom: 8px; right: 8px; width: 38px; transform: rotate(162deg); }
-
-    .rosas {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 0.15rem;
-      margin: 0.15rem 0 0.35rem;
-    }
-    .rosas svg {
-      width: 108px;
+    .logo-vip {
+      display: block;
+      width: 100%;
       height: auto;
-      overflow: visible;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45));
+      margin: -0.4rem auto -0.35rem;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 18px rgba(225, 6, 0, 0.35));
     }
-    .rosa-roja { margin-right: -22px; z-index: 2; transform: rotate(-8deg); transform-origin: 50% 90%; }
-    .rosa-negra { margin-left: -22px; z-index: 1; transform: scaleX(-1) rotate(-8deg); transform-origin: 50% 90%; }
 
-    .adorno {
+    .subtitulo {
+      text-align: center;
+      font-family: "Bebas Neue", "Oswald", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.22em;
+      color: var(--rojo);
+      text-shadow: 0 0 16px rgba(225, 6, 0, 0.7);
+      line-height: 1;
+      margin: 0 0 0.15rem;
+    }
+
+    .arte {
+      position: relative;
+      height: 13.4rem;
+      margin: 0.05rem -0.35rem 0.15rem;
+    }
+    .arte .guitarra {
+      position: absolute;
+      left: 4%;
+      top: 8%;
+      width: 92%;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 16px rgba(225, 6, 0, 0.45));
+      pointer-events: none;
+    }
+    .arte .rosa {
+      position: absolute;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6));
+      -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 58%, transparent 78%);
+      mask-image: radial-gradient(circle at 50% 48%, #000 58%, transparent 78%);
+    }
+    .arte .rosa-roja { left: -10%; top: -12%; z-index: 2; width: 54%; }
+    .arte .rosa-negra { right: -10%; bottom: -14%; z-index: 3; width: 54%; }
+
+    .btn-abrir {
+      display: block;
+      width: calc(100% - 2.2rem);
+      margin: 0.55rem auto 0.45rem;
+      appearance: none;
+      border: 2px solid var(--rojo);
+      background: linear-gradient(180deg, #c10a10 0%, #6b0508 100%);
+      color: #fff;
+      font-family: "Bebas Neue", "Oswald", sans-serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.32em;
+      padding: 0.45rem 0.6rem 0.35rem;
+      cursor: pointer;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.4);
+      box-shadow:
+        0 0 20px rgba(225, 6, 0, 0.45),
+        inset 0 1px 0 rgba(255,255,255,0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-abrir:hover, .btn-abrir:focus-visible {
+      transform: scale(1.03);
+      box-shadow: 0 0 28px rgba(225, 6, 0, 0.75), inset 0 1px 0 rgba(255,255,255,0.3);
+      outline: none;
+    }
+    .btn-abrir:active { transform: scale(0.98); }
+
+    .meta {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.7rem;
-      margin: 0.15rem 0 1.15rem;
-      color: var(--oro);
-      opacity: 0.8;
-    }
-    .adorno .linea {
-      width: 52px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--oro), transparent);
-      opacity: 0.7;
-    }
-    .adorno .pua {
-      width: 16px;
-      height: 20px;
+      justify-content: space-between;
+      padding: 0 1.1rem;
+      font-family: "Oswald", sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: #9a8a86;
+      text-transform: uppercase;
     }
 
-    /* ============================================================
-       MENSAJE — edita solo el bloque HTML marcado más abajo,
-       no hace falta tocar este estilo.
-       ============================================================ */
+    /* Carta */
+    .carta-wrap {
+      width: min(26.5rem, 100%);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: none;
+    }
     .carta {
       text-align: center;
+      padding: 0.4rem 0.9rem 1.2rem;
     }
+    .carta-wrap .rosas-mini {
+      position: relative;
+      height: 7.4rem;
+      margin: 0 auto 0.15rem;
+    }
+    .carta-wrap .rosas-mini img {
+      position: absolute;
+      width: 9.2rem;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 52%, transparent 74%);
+      mask-image: radial-gradient(circle at 50% 48%, #000 52%, transparent 74%);
+    }
+    .carta-wrap .rosas-mini .r1 { left: 8%; top: -0.4rem; }
+    .carta-wrap .rosas-mini .r2 { right: 8%; top: -0.1rem; }
+
+    /* ============================================================
+       MENSAJE — edita solo el bloque HTML marcado más abajo.
+       ============================================================ */
     .carta .nombre {
-      font-family: "Cinzel", "Cormorant Garamond", serif;
-      font-weight: 600;
-      font-size: 1.55rem;
-      letter-spacing: 0.14em;
-      text-transform: none;
-      color: #f3d6d4;
-      margin-bottom: 1.15rem;
+      font-family: "Bebas Neue", "Oswald", sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.2em;
+      color: #f0e6e2;
+      margin-bottom: 0.85rem;
     }
     .carta p {
-      font-size: 1.18rem;
-      line-height: 1.55;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.22rem;
+      line-height: 1.45;
       font-weight: 500;
       color: var(--tinta);
-      margin: 0 auto 0.95rem;
-      max-width: 28ch;
+      margin: 0 auto 0.85rem;
+      max-width: 22em;
+      opacity: 0;
     }
     .carta p.cierre {
-      font-size: 1.25rem;
-      letter-spacing: 0.18em;
-      margin: 1.15rem 0 0.85rem;
+      font-size: 1.3rem;
+      letter-spacing: 0.16em;
+      margin: 1rem 0 0.6rem;
     }
     .carta p.firma {
-      font-family: "Cinzel", "Cormorant Garamond", serif;
-      font-style: italic;
+      font-family: "Oswald", sans-serif;
       font-weight: 400;
-      font-size: 1.2rem;
-      letter-spacing: 0.22em;
-      color: var(--oro);
-      margin: 0.2rem 0 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.28em;
+      color: #d4a0a0;
+      margin: 0;
     }
 
-    .carta .nombre,
-    .carta p {
+    /* Estado abierto */
+    body.abierto .pase {
       opacity: 0;
-      animation: aparecer 1.25s ease forwards;
+      transform: translateY(-30px) scale(0.9);
+      filter: blur(6px);
+      pointer-events: none;
     }
-    .carta p:nth-of-type(1) { animation-delay: 0.35s; }
-    .carta p:nth-of-type(2) { animation-delay: 0.85s; }
-    .carta p:nth-of-type(3) { animation-delay: 1.35s; }
-    .carta p:nth-of-type(4) { animation-delay: 1.85s; }
-    .carta p:nth-of-type(5) { animation-delay: 2.35s; }
-    .carta p.cierre { animation-delay: 2.85s; }
-    .carta p.firma { animation-delay: 3.3s; }
+    body.abierto .carta-wrap {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+      transition: opacity 0.7s ease 0.35s, transform 0.7s cubic-bezier(.2,.8,.2,1) 0.35s;
+    }
+    body.abierto .carta p:nth-child(1) { animation: aparecer 0.9s ease forwards 0.7s; }
+    body.abierto .carta p:nth-child(2) { animation: aparecer 0.9s ease forwards 1.25s; }
+    body.abierto .carta p:nth-child(3) { animation: aparecer 0.9s ease forwards 1.85s; }
+    body.abierto .carta p:nth-child(4) { animation: aparecer 0.9s ease forwards 2.4s; }
+    body.abierto .carta p:nth-child(5) { animation: aparecer 0.9s ease forwards 2.85s; }
+    body.abierto .carta p:nth-child(6) { animation: aparecer 0.9s ease forwards 3.25s; }
+    body.abierto .carta p:nth-child(7) { animation: aparecer 0.9s ease forwards 3.6s; }
 
     @keyframes aparecer {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .mano {
-      position: absolute;
-      left: 50%;
-      bottom: 10px;
-      transform: translateX(-50%);
-      font-size: 0.85rem;
-      opacity: 0.28;
-      letter-spacing: 0.2em;
-      pointer-events: none;
-    }
-
     @media (max-height: 740px) {
-      .rosas svg { width: 86px; }
-      .carta p { font-size: 1.08rem; margin-bottom: 0.75rem; }
-      .carta .nombre { font-size: 1.35rem; margin-bottom: 0.85rem; }
-      .marco { padding: 1.15rem 1rem 1.35rem; }
+      .arte { height: 10.5rem; }
+      .subtitulo { font-size: 1.2rem; }
+      .carta-wrap .rosas-mini { height: 5.8rem; }
+      .carta-wrap .rosas-mini img { width: 7.4rem; }
+      .carta p { font-size: 1.1rem; margin-bottom: 0.65rem; }
+      .carta .nombre { font-size: 1.7rem; margin-bottom: 0.55rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .carta .nombre,
-      .carta p {
+      body.abierto .pase,
+      body.abierto .carta-wrap,
+      .btn-abrir { transition: none; }
+      body.abierto .carta p {
         animation: none;
         opacity: 1;
         transform: none;
@@ -230,96 +315,129 @@
   </style>
 </head>
 <body>
+  <canvas id="particulas" aria-hidden="true"></canvas>
   <main class="escena">
-    <div class="marco">
-      <span class="esquina-tr" aria-hidden="true"></span>
-      <span class="esquina-bl" aria-hidden="true"></span>
-
-      <div class="rayos" aria-hidden="true">
-        <svg class="rayo-a" viewBox="0 0 32 48" fill="none">
-          <path d="M18 1 L7 22 H16 L10 47 L26 18 H16 L18 1Z" fill="#c4a574"/>
-        </svg>
-        <svg class="rayo-b" viewBox="0 0 32 48" fill="none">
-          <path d="M18 1 L7 22 H16 L10 47 L26 18 H16 L18 1Z" fill="#b41c28"/>
-        </svg>
+    <section class="pase" id="pase" aria-label="Pase VIP">
+      <div class="ticket">
+        <svg class="rayo a" viewBox="0 0 32 48" fill="none" aria-hidden="true"><path d="M18 1 L7 22 H16 L10 47 L26 18 H16 L18 1Z" fill="#e10600"/></svg>
+        <svg class="rayo b" viewBox="0 0 32 48" fill="none" aria-hidden="true"><path d="M18 1 L7 22 H16 L10 47 L26 18 H16 L18 1Z" fill="#e10600"/></svg>
+        <img class="ornamento flip" src="img/ornamento.jpg" alt="">
+        <img class="logo-vip" src="img/pase-vip-letra.jpg" alt="PASE VIP">
+        <p class="subtitulo">Acceso exclusivo 🤘</p>
+        <div class="arte" aria-hidden="true">
+          <img class="guitarra" src="img/guitarra.jpg" alt="">
+          <img class="rosa rosa-roja" src="img/rosa-roja.jpg" alt="">
+          <img class="rosa rosa-negra" src="img/rosa-negra.jpg" alt="">
+        </div>
+        <button type="button" class="btn-abrir" id="abrir" aria-controls="mensaje">Abrir</button>
+        <div class="meta">
+          <span>Admit one</span>
+          <span>Backstage</span>
+        </div>
+        <img class="ornamento" src="img/ornamento.jpg" alt="">
       </div>
+    </section>
 
-      <div class="rosas" aria-hidden="true">
-        <!-- Rosa roja, vista de tres cuartos -->
-        <svg class="rosa-roja" viewBox="0 0 90 120" fill="none">
-          <path d="M46 70 C42 88 50 102 44 116" stroke="#1a331c" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M44 88 C28 78 22 92 40 96 C42 92 44 90 44 88Z" fill="#1c3a20"/>
-          <path d="M47 98 C64 88 68 104 52 106 C49 102 47 100 47 98Z" fill="#152e18"/>
-          <path d="M46 68 L32 78 L38 66 Z" fill="#1a3a1c"/>
-          <path d="M46 68 L60 78 L54 66 Z" fill="#152e18"/>
-          <path d="M46 68 L40 80 L46 74 L52 80 Z" fill="#0f2814"/>
-          <!-- pétalos traseros -->
-          <path d="M46 66 C28 62 22 38 36 24 C38 36 42 46 46 52 Z" fill="#3b070c"/>
-          <path d="M46 66 C64 62 70 38 56 24 C54 36 50 46 46 52 Z" fill="#4a0a10"/>
-          <!-- pétalos medios -->
-          <path d="M46 68 C24 58 22 32 40 20 C36 34 40 50 46 60 Z" fill="#6b1018"/>
-          <path d="M46 68 C68 58 70 32 52 20 C56 34 52 50 46 60 Z" fill="#8a141e"/>
-          <!-- copa superior -->
-          <path d="M36 26 C40 12 54 12 56 26 C52 18 40 18 36 26Z" fill="#7a121c"/>
-          <!-- rollos interiores -->
-          <path d="M42 24 C32 28 34 48 45 54 C40 42 38 30 42 24Z" fill="#a31620"/>
-          <path d="M50 24 C60 28 58 48 47 54 C52 42 54 30 50 24Z" fill="#c41f2c"/>
-          <!-- labio delantero -->
-          <path d="M28 50 C32 66 60 66 64 50 C58 60 34 60 28 50Z" fill="#b41c28"/>
-          <path d="M30 46 C24 54 30 64 44 66 C36 56 32 50 30 46Z" fill="#9b1822"/>
-          <path d="M62 46 C68 54 62 64 48 66 C56 56 60 50 62 46Z" fill="#dc2f3a"/>
-          <!-- remolino central -->
-          <path d="M46 30 C50 28 52 36 47 42 C44 44 42 36 46 32" fill="#5a0c12"/>
-          <path d="M46 34 C48 33 49 38 46 40 C44 38 45 35 46 34Z" fill="#3a080c"/>
-          <path d="M38 32 C36 40 38 50 42 56" stroke="#e8a8ae" stroke-width="1.1" opacity="0.28" stroke-linecap="round"/>
-        </svg>
-        <!-- Rosa negra, con un borde rojo muy sutil -->
-        <svg class="rosa-negra" viewBox="0 0 90 120" fill="none">
-          <path d="M46 70 C42 88 50 102 44 116" stroke="#121c14" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M44 88 C28 78 22 92 40 96 C42 92 44 90 44 88Z" fill="#152016"/>
-          <path d="M47 98 C64 88 68 104 52 106 C49 102 47 100 47 98Z" fill="#101810"/>
-          <path d="M46 68 L32 78 L38 66 Z" fill="#152016"/>
-          <path d="M46 68 L60 78 L54 66 Z" fill="#101810"/>
-          <path d="M46 68 L40 80 L46 74 L52 80 Z" fill="#0c140e"/>
-          <path d="M46 66 C28 62 22 38 36 24 C38 36 42 46 46 52 Z" fill="#0c0808"/>
-          <path d="M46 66 C64 62 70 38 56 24 C54 36 50 46 46 52 Z" fill="#141010"/>
-          <path d="M46 68 C24 58 22 32 40 20 C36 34 40 50 46 60 Z" fill="#1a1012"/>
-          <path d="M46 68 C68 58 70 32 52 20 C56 34 52 50 46 60 Z" fill="#2a1418"/>
-          <path d="M36 26 C40 12 54 12 56 26 C52 18 40 18 36 26Z" fill="#221216"/>
-          <path d="M42 24 C32 28 34 48 45 54 C40 42 38 30 42 24Z" fill="#1a0c0e"/>
-          <path d="M50 24 C60 28 58 48 47 54 C52 42 54 30 50 24Z" fill="#4a1c24"/>
-          <path d="M28 50 C32 66 60 66 64 50 C58 60 34 60 28 50Z" fill="#2c1014"/>
-          <path d="M30 46 C24 54 30 64 44 66 C36 56 32 50 30 46Z" fill="#221014"/>
-          <path d="M62 46 C68 54 62 64 48 66 C56 56 60 50 62 46Z" fill="#5c2028"/>
-          <path d="M46 30 C50 28 52 36 47 42 C44 44 42 36 46 32" fill="#12080a"/>
-          <path d="M46 34 C48 33 49 38 46 40 C44 38 45 35 46 34Z" fill="#070405"/>
-          <path d="M38 32 C36 40 38 50 42 56" stroke="#8a4a52" stroke-width="1.1" opacity="0.35" stroke-linecap="round"/>
-        </svg>
+    <div class="carta-wrap">
+      <div class="rosas-mini" aria-hidden="true">
+        <img class="r1" src="img/rosa-roja.jpg" alt="">
+        <img class="r2" src="img/rosa-negra.jpg" alt="">
       </div>
-
-      <div class="adorno" aria-hidden="true">
-        <span class="linea"></span>
-        <svg class="pua" viewBox="0 0 24 30" fill="none">
-          <path d="M12 1.5 C6.5 1.5 3 8 3 14.5 C3 21.5 12 28.5 12 28.5 C12 28.5 21 21.5 21 14.5 C21 8 17.5 1.5 12 1.5Z" fill="#c4a574" fill-opacity="0.85"/>
-        </svg>
-        <span class="linea"></span>
-      </div>
-
       <!-- ============================================================
            MENSAJE (editar solo este bloque)
            ============================================================ -->
       <article class="carta" id="mensaje">
         <p class="nombre">Zaira:</p>
         <p>Hay personas que se notan distinto, como una buena canción que uno no se cansa de escuchar.</p>
-        <p>Esto es solo un detalle para alguien con buen gusto en flores y en música.</p>
-        <p>Sin presión, sin preguntas. Solo quería que supieras que conocerte ha valido la pena.</p>
-        <p>Que nunca te falte el rock ni las cosas bonitas.</p>
+        <p>Estas rosas negras y rojas van con el rock que nos gusta.</p>
+        <p>Me alegra haberte conocido.</p>
+        <p>Que hoy suene fuerte.</p>
         <p class="cierre">🤘🖤🌹</p>
         <p class="firma">G.</p>
       </article>
       <!-- ======================== FIN DEL MENSAJE ======================== -->
     </div>
-    <span class="mano" aria-hidden="true">🤘</span>
   </main>
+  <script>
+    (function () {
+      const btn = document.getElementById("abrir");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      btn.addEventListener("click", function () {
+        if (document.body.classList.contains("abierto")) return;
+        document.body.classList.add("abierto");
+        btn.setAttribute("aria-expanded", "true");
+        if (typeof burst === "function") burst();
+        const first = document.querySelector("#mensaje .nombre");
+        if (first) setTimeout(function () { first.focus?.(); }, 800);
+      });
+
+      const canvas = document.getElementById("particulas");
+      const ctx = canvas.getContext("2d");
+      let w, h, parts, raf;
+
+      function resize() {
+        w = canvas.width = window.innerWidth * devicePixelRatio;
+        h = canvas.height = window.innerHeight * devicePixelRatio;
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+      }
+
+      function spawn(n, burstMode) {
+        for (let i = 0; i < n; i++) {
+          const isSmoke = Math.random() < 0.28;
+          parts.push({
+            x: burstMode ? w * (0.3 + Math.random() * 0.4) : Math.random() * w,
+            y: burstMode ? h * (0.45 + Math.random() * 0.25) : h + Math.random() * 40,
+            vx: (Math.random() - 0.5) * (burstMode ? 2.8 : 0.35) * devicePixelRatio,
+            vy: burstMode
+              ? (-1.2 - Math.random() * 2.6) * devicePixelRatio
+              : (-0.25 - Math.random() * 0.7) * devicePixelRatio,
+            r: (isSmoke ? 6 + Math.random() * 16 : 0.7 + Math.random() * 1.8) * devicePixelRatio,
+            a: isSmoke ? 0.08 + Math.random() * 0.1 : 0.35 + Math.random() * 0.55,
+            smoke: isSmoke,
+            life: burstMode ? 80 + Math.random() * 70 : 200 + Math.random() * 200
+          });
+        }
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 1;
+          if (p.smoke) p.r *= 1.006;
+          const fade = Math.max(0, p.life / 180);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          if (p.smoke) {
+            ctx.fillStyle = "rgba(80,20,20," + (p.a * fade * 0.6) + ")";
+          } else {
+            ctx.fillStyle = "rgba(255," + (40 + Math.random() * 80) + ",20," + (p.a * fade) + ")";
+          }
+          ctx.fill();
+          if (p.life <= 0 || p.y < -30) parts.splice(i, 1);
+        }
+        if (parts.length < 70 && !reduce) spawn(1, false);
+        raf = requestAnimationFrame(tick);
+      }
+
+      function burst() {
+        if (reduce) return;
+        spawn(55, true);
+      }
+      window.burst = burst;
+
+      parts = [];
+      resize();
+      window.addEventListener("resize", resize);
+      if (!reduce) {
+        spawn(40, false);
+        tick();
+      }
+    })();
+  </script>
 </body>
 </html>
